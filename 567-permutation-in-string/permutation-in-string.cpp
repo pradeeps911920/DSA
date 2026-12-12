@@ -1,34 +1,25 @@
 class Solution {
 public:
-    bool isFreqsame(int Freq1[] , int Freq2[]){
-        for(int i = 0 ; i < 26 ; i++){
-            if(Freq1[i]!= Freq2[i]){
-                return false;
-            }
-        }
-        return true;
-
-    }
     bool checkInclusion(string s1, string s2) {
-        int freq[26] = {0};
-        for(int i = 0; i < s1.length(); i++){
-            freq[s1[i]-'a']++;
+        int n1 = s1.size();
+        int n2 = s2.size();
+        vector<int> freq1(26, 0);
+        vector<int> freq2(26, 0);
+        for(int i = 0; i < n1 ; i++){
+            freq1[s1[i]- 'a']++;
         }
-        int Windsize = s1.length();
-        for(int i = 0; i < s2.length(); i++){
-            int idx = i ;
-            int Windidx = 0 ;
-            int Windfreq[26] = {0};
-            while(Windidx < Windsize && idx < s2.length()){
-                Windfreq[s2[idx]-'a']++;
-                Windidx++ , idx++;
-
+        int left = 0; 
+        for(int right = 0; right < n2 ; right++){
+            freq2[s2[right] - 'a']++;
+            if(right - left + 1 > n1){
+                freq2[s2[left] - 'a']--;
+                left++;
             }
-            if(isFreqsame(freq , Windfreq)){
-                return true;
+            if(freq1 == freq2 ){
+                return true; 
             }
         }
-        return false;
+        return false ;
         
     }
 };
